@@ -3,6 +3,15 @@
 All notable evolutions of Friday, documented in person. Style: Keep a Changelog.
 Because self-awareness without versioning is just mood.
 
+## [v2.0] — Tri-Fusion TUI, Neural-FS & Engine Integration
+
+### Added
+- **Native Search Tools:** Added workspace `glob` and `grep` tools with binary skipping, brace expansion (`{a,b}`), sandbox path containment, and Tri-Fusion status cards.
+- **Nexus 2.0 Engine Wiring:** Connected `FailoverProvider` (`--fallback-model` / `NEXUS_FALLBACK_MODEL`), bounded CRC32 `CircularWal` (`.nexus/engine.wal`), and `/pav` structured `PavOrchestrator` execution into `nexus-cli`.
+- **Raw-Mode Interactive Editor:** `crossterm` line editor supporting instant `Ctrl+O` output toggling, Up/Down arrow history, Unicode cursor editing, and `Tab` autocomplete for `/` commands and `@file` paths.
+- **Session Resume UX:** Visible chat history replay on `-r` / `-c` / `/resume`, automatic `#` prefix stripping, skipping empty `0`-turn sessions in `-c`, and auto-titled sessions.
+- **Thinking & Background Execution:** Live `Nexus is thinking...` spinner, dimmed `<thinking>` reasoning boxes, and silent collapsed background `run_command` cards.
+
 ## [v1.2] — Paper Edition Website
 
 ### Added

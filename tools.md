@@ -35,6 +35,26 @@ Safely replace an exact text block.
 Guarantees: no fuzzy matching, no silent multi-replacement, existing comments,
 docstrings, and formatting preserved.
 
+### `glob`
+Fast workspace file discovery (`*`, `**`, `?`, `{a,b}`), skipping `.git`, `target`, and `node_modules`.
+
+| Param     | Type    | Notes                                  |
+|-----------|---------|----------------------------------------|
+| `pattern` | string  | Glob pattern to match. Required        |
+| `path`    | string  | Optional relative subdirectory         |
+| `limit`   | int     | Max paths returned (default 200)       |
+
+### `grep`
+Fast content search across workspace text files with 1-based line numbers and binary-file skipping.
+
+| Param              | Type   | Notes                                   |
+|--------------------|--------|-----------------------------------------|
+| `pattern`          | string | Text pattern to search for. Required    |
+| `path`             | string | Optional relative file or directory     |
+| `glob`             | string | Optional filename/path glob filter      |
+| `case_insensitive` | bool   | Ignore case when matching               |
+| `limit`            | int    | Max matches returned (default 100)      |
+
 ## Build & Verify
 
 ### `run_command`

@@ -4,10 +4,16 @@ Nexus persists knowledge across sessions through a two-tier memory engine.
 
 ## Tiers
 
-| Tier              | Mechanism                  | Lifetime            |
-|-------------------|----------------------------|---------------------|
-| Session context   | conversation transcript    | current chat only   |
-| Long-term memory  | distilled insight store    | cross-session       |
+| Tier              | Mechanism                                  | Lifetime            |
+|-------------------|--------------------------------------------|---------------------|
+| Session context   | SQLite WAL + `.jsonl` + 7-char Git hashes  | resumable (`-r`, `-c`) |
+| Engine audit WAL  | Circular CRC32 binary WAL (`engine.wal`)   | bounded ring-buffer |
+| Long-term memory  | Distilled insight store (BM25)             | cross-session       |
+
+## Neural-FS Session Hashes & Replay
+- Every session gets a deterministic 7-character Git-style hash (e.g. `#4419ae4`) tracked in `.nexus/sessions/manifest.tsv` and `<hash>.jsonl`.
+- Resume any session via `nexus -r <hash>` (leading `#` auto-stripped) or `/resume <hash>`, or pick up your latest active chat with `nexus -c` (automatically skipping empty 0-turn sessions).
+- Resuming visibly replays the last 8 conversational turns on screen and seeds Up/Down arrow history.
 
 ## `distill_memory`
 

@@ -49,13 +49,15 @@ The greeting protocol is fixed: address the operator as **Boss**, introduce as
 
 | Surface          | Capability                                       |
 |------------------|--------------------------------------------------|
-| `run_command`    | Full shell execution with 30s timeout guard      |
+| `glob` / `grep`  | Native workspace file discovery & content search |
+| `run_command`    | Silent background execution with `Ctrl+O` expand |
 | `cargo_check`    | Structured check / clippy / test diagnostics     |
 | `read_file`      | Line-ranged file reads                           |
 | `edit_file`      | Exact-target surgical replacement                |
 | `lsp_*`          | Hover, definition, symbol outline via rust-analyzer |
-| `search_memory`  | BM25 relevance search across sessions            |
+| `search_memory`  | BM25 relevance + 7-char Neural-FS session hashes |
 | `subagents`      | scout / planner / reviewer / worker, parallel or chained |
+| `failover & PAV` | `--fallback-model` dual-model router & `/pav` gate |
 
 ## Philosophy
 
